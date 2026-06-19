@@ -174,7 +174,7 @@ type CompactProject = {
 
 const projects: DetailedProject[] = [
   {
-    title: "Verdits",
+    title: "Verdits LLP",
     type: "Startup",
     badge: "Startup Project",
     tech: ["React.js", "Node.js", "Express.js", "MongoDB"],
