@@ -176,7 +176,7 @@ const projects: DetailedProject[] = [
   {
     title: "Verdits LLP",
     type: "Startup",
-    badge: "Startup Project",
+    badge: "Startup Project-In development",
     tech: ["React.js", "Node.js", "Express.js", "MongoDB"],
     description:
       "A legal-tech platform connecting clients and legal professionals through a thoughtful, modern product experience.",
