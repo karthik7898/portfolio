@@ -18,7 +18,7 @@ import {
   useTransform,
 } from "framer-motion";
 import gsap from "gsap";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import type { Mesh } from "three";
 import {
@@ -57,18 +57,16 @@ import { cn } from "@/lib/utils";
 
 const nav = ["About", "Skills", "Experience", "Projects", "GitHub", "Contact"];
 const roles = [
-  "React Developer",
-  "Spring Boot Developer",
-  "MERN Developer",
-  "Startup Builder",
-  "Problem Solver",
+  "Full-Stack Developer",
+  "React · Node.js · Java",
+  "Computer Science Student",
 ];
 const skills = [
   {
     title: "Frontend",
     icon: "⌘",
     color: "from-violet-500 to-fuchsia-400",
-    items: ["React.js", "Next.js", "JavaScript", "HTML", "CSS", "Tailwind CSS"],
+    items: ["React.js", "JavaScript", "HTML", "CSS"],
   },
   {
     title: "Backend",
@@ -80,21 +78,32 @@ const skills = [
     title: "Database",
     icon: "◉",
     color: "from-emerald-500 to-teal-400",
-    items: ["MongoDB", "MySQL", "Redis"],
+    items: ["MongoDB", "MySQL"],
   },
   {
-    title: "Tools",
+    title: "Tools & DevOps",
     icon: "↗",
     color: "from-orange-500 to-amber-300",
     items: [
       "Git",
       "GitHub",
       "Docker",
-      "Postman",
       "Maven",
-      "IntelliJ",
+      "CI/CD",
       "VS Code",
     ],
+  },
+  {
+    title: "Cloud & APIs",
+    icon: "API",
+    color: "from-sky-500 to-indigo-400",
+    items: ["Vercel", "Render", "MongoDB Atlas", "Swagger/OpenAPI"],
+  },
+  {
+    title: "Machine Learning",
+    icon: "ML",
+    color: "from-cyan-500 to-blue-400",
+    items: ["Python", "Pandas", "NumPy", "Scikit-learn", "NLTK"],
   },
   {
     title: "Concepts",
@@ -103,11 +112,14 @@ const skills = [
     items: [
       "REST APIs",
       "Authentication",
-      "Microservices",
-      "Data Structures",
+      "Authorization",
+      "Data Structures & Algorithms",
+      "Operating Systems",
       "OOP",
       "DBMS",
-      "Networks",
+      "SDLC",
+      "Prompt Engineering",
+      "LLM Basics",
     ],
   },
 ];
@@ -118,27 +130,15 @@ const experiences = [
     date: "Current",
     active: true,
     tags: ["React.js", "Node.js", "Express.js", "MongoDB"],
-    text: "Building a legal-tech platform that connects clients with legal professionals.",
-    bullets: [
-      "Authentication systems",
-      "Lawyer discovery workflows",
-      "Profile management",
-      "Location-based search",
-      "REST API integration",
-      "Git-based team development",
-    ],
+    text: "Contributing across a full-stack legal-tech product, with primary work on lawyer and student modules and shared authentication, API, and production workflows.",
+    bullets: ["Role-based access", "Lawyer discovery", "Case and hearing workflows", "Student networking and internships"],
   },
   {
     role: "Prompt Engineering Intern",
     company: "EduSkills · AICTE",
     date: "Apr 2026 — Jun 2026",
-    tags: [
-      "Prompt Engineering",
-      "AI Tools",
-      "LLM Workflows",
-      "AI Productivity",
-    ],
-    text: "Applied prompt design and LLM workflows to practical productivity and problem-solving use cases.",
+    tags: ["Prompt Engineering", "LLM Basics"],
+    text: "Completed prompt engineering internship work through EduSkills and AICTE.",
     bullets: [],
   },
   {
@@ -146,7 +146,7 @@ const experiences = [
     company: "EduSkills · AICTE",
     date: "Jan 2026 — Mar 2026",
     tags: ["Spring Boot", "Java", "REST APIs", "Databases"],
-    text: "Built practical full-stack foundations around Java, backend APIs, and relational data systems.",
+    text: "Completed Java full-stack developer internship training through EduSkills and AICTE.",
     bullets: [],
   },
 ];
@@ -162,6 +162,7 @@ type DetailedProject = {
   repo?: string;
   gradient: string;
   number: string;
+  featured?: boolean;
 };
 
 type CompactProject = {
@@ -172,24 +173,44 @@ type CompactProject = {
   icon: React.ReactNode;
 };
 
+function isFeaturedProject(
+  project: DetailedProject | CompactProject | undefined,
+): boolean {
+  return Boolean(project && "featured" in project && project.featured);
+}
+
 const projects: DetailedProject[] = [
   {
-    title: "Verdits LLP",
+    title: "Verdits",
     type: "Startup",
-    badge: "Startup Project-In development",
-    tech: ["React.js", "Node.js", "Express.js", "MongoDB"],
+    badge: "Featured | Startup",
+    tech: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT", "Socket.io"],
     description:
-      "A legal-tech platform connecting clients and legal professionals through a thoughtful, modern product experience.",
+      "A legal-tech platform connecting clients, lawyers, and students through lawyer discovery, appointments, collaborative case management, and professional networking workflows. My primary contributions are in the lawyer and student modules across a shared full-stack architecture.",
     features: [
-      "Authentication",
-      "Lawyer discovery",
-      "User profiles",
-      "Location search",
-      "Startup-scale architecture",
+      "JWT and role-based access",
+      "Case and hearing workflows",
+      "Google Calendar integration",
+      "Geolocation discovery",
+      "Socket.io and Groq API",
     ],
     private: true,
     gradient: "from-violet-600/30 via-fuchsia-500/10 to-transparent",
     number: "01",
+    featured: true,
+  },
+  {
+    title: "AuraLearn-LMS",
+    type: "Full Stack",
+    badge: "Featured | Resume project",
+    private: false,
+    tech: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT", "bcrypt.js"],
+    description: "An independently developed learning management system with Student, Trainee, and Admin modules for course creation, enrollment, lessons, materials, and learning progress. Protected REST APIs use JWT authentication, role-based access, and bcrypt password hashing.",
+    features: ["Course and lesson management", "Enrollment and progress", "Role-based access", "Vercel and Render deployment"],
+    repo: "https://github.com/karthik7898/AuraLearn-Lms",
+    gradient: "from-cyan-600/25 via-violet-500/10 to-transparent",
+    number: "02",
+    featured: true,
   },
   {
     title: "PhonePe Wallet",
@@ -207,7 +228,7 @@ const projects: DetailedProject[] = [
     ],
     repo: "https://github.com/karthik7898/PhonePe_Wallet",
     gradient: "from-indigo-600/30 via-violet-500/10 to-transparent",
-    number: "02",
+    number: "04",
   },
   {
     title: "Trading Platform",
@@ -225,7 +246,7 @@ const projects: DetailedProject[] = [
     ],
     repo: "https://github.com/karthik7898/Trading_Platform",
     gradient: "from-cyan-600/25 via-blue-500/10 to-transparent",
-    number: "03",
+    number: "05",
   },
   {
     title: "Student–Course Microservices",
@@ -241,9 +262,9 @@ const projects: DetailedProject[] = [
       "Distributed architecture",
       "REST APIs",
     ],
-    repo: "https://github.com/karthik7898",
+    repo: undefined,
     gradient: "from-emerald-600/25 via-cyan-500/10 to-transparent",
-    number: "04",
+    number: "06",
   },
 ];
 const smallProjects: Array<DetailedProject | CompactProject> = [
@@ -258,20 +279,21 @@ const smallProjects: Array<DetailedProject | CompactProject> = [
     features: ["JWT authentication", "Redux state management", "CRUD REST APIs", "Protected routes"],
     repo: "https://github.com/karthik7898/Task-Management-System",
     gradient: "from-amber-600/25 via-orange-500/10 to-transparent",
-    number: "05",
+    number: "07",
   },
   {
     title: "Movie Recommender System",
-    type: "AI",
-    badge: undefined,
+    type: "Machine Learning",
     private: false,
-    tech: ["Python", "Pandas", "NumPy", "Scikit-Learn", "Streamlit", "TMDB"],
+    tech: ["Python", "Pandas", "NumPy", "Scikit-learn", "NLTK", "Streamlit"],
     description:
-      "A content-based recommendation engine using movie metadata and cosine similarity to suggest relevant titles in real time.",
-    features: ["Content-based filtering", "Cosine similarity", "TMDB dataset", "Interactive Streamlit UI"],
+      "A content-based movie recommendation system built from TMDB metadata. Pandas preprocessing and feature engineering feed CountVectorizer, NLTK stemming, and cosine similarity; Streamlit serves recommendations from serialized data and similarity matrices.",
+    features: ["TMDB 5000 datasets", "Metadata feature engineering", "NLP stemming and cosine similarity", "Streamlit interface"],
     repo: "https://github.com/karthik7898/movie-recommender-system",
     gradient: "from-pink-600/25 via-violet-500/10 to-transparent",
-    number: "06",
+    number: "03",
+    badge: "Featured | Resume project",
+    featured: true,
   },
   {
     title: "Netflix Clone",
@@ -284,7 +306,7 @@ const smallProjects: Array<DetailedProject | CompactProject> = [
     features: ["Responsive design", "Streaming-style UI", "Cross-device layouts", "Pixel-focused styling"],
     repo: "https://github.com/karthik7898/karthik7898.netflix-clone-html-css",
     gradient: "from-red-600/25 via-rose-500/10 to-transparent",
-    number: "07",
+    number: "08",
   },
 ];
 
@@ -536,6 +558,7 @@ export default function Portfolio() {
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [contactError, setContactError] = useState<string | null>(null);
   const [repos, setRepos] = useState<number | null>(null);
   const mx = useMotionValue(-100);
   const my = useMotionValue(-100);
@@ -546,7 +569,10 @@ export default function Portfolio() {
     const a = setTimeout(() => setLoading(false), 1250);
     const b = setInterval(() => setRole((r) => (r + 1) % roles.length), 2200);
     fetch("https://api.github.com/users/karthik7898")
-      .then((r) => r.json())
+      .then((r) => {
+        if (!r.ok) throw new Error("GitHub profile request failed");
+        return r.json();
+      })
       .then((d) => setRepos(d.public_repos ?? null))
       .catch(() => null);
     const key = (e: KeyboardEvent) => {
@@ -564,16 +590,22 @@ export default function Portfolio() {
   }, []);
   const filtered = useMemo(
     () =>
-      [...projects, ...smallProjects].filter(
-        (p) =>
-          (filter === "All" || p.type === filter) &&
-          p.title.toLowerCase().includes(query.toLowerCase()),
-      ),
+      [...projects, ...smallProjects]
+        .filter((p) => {
+          const matchesFilter = filter === "All" || p.type === filter;
+          const searchable = "description" in p
+            ? `${p.title} ${p.description} ${p.tech.join(" ")}`
+            : `${p.title} ${p.tech}`;
+          return matchesFilter && searchable.toLowerCase().includes(query.trim().toLowerCase());
+        })
+        .sort((a, b) => Number("featured" in b && b.featured) - Number("featured" in a && a.featured)),
     [filter, query],
   );
   const send = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setSending(true);
+    setContactError(null);
+    setSent(false);
     const form = e.currentTarget;
     const service = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
     const template = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
@@ -584,9 +616,12 @@ export default function Portfolio() {
       else {
         const data = new FormData(form);
         window.location.href = `mailto:chukka.karthik2805@gmail.com?subject=${encodeURIComponent(`Portfolio message from ${data.get("from_name")}`)}&body=${encodeURIComponent(String(data.get("message")))}`;
+        return;
       }
       setSent(true);
       form.reset();
+    } catch {
+      setContactError("The message could not be sent. Please email me directly instead.");
     } finally {
       setSending(false);
     }
@@ -717,7 +752,7 @@ export default function Portfolio() {
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-70" />
                 <span className="relative size-2 rounded-full bg-emerald-400" />
               </span>
-              Available for opportunities
+              Final-year CSE student | Open to opportunities
             </motion.div>
             <motion.h1
               initial={{ opacity: 0, y: 35 }}
@@ -749,9 +784,9 @@ export default function Portfolio() {
               transition={{ delay: 1.65 }}
               className="mt-6 max-w-2xl text-base leading-7 text-zinc-400 md:text-lg"
             >
-              Building scalable web applications, startup products, and modern
-              digital experiences—from polished React interfaces to robust Java
-              backends.
+              Final-year CSE student building practical full-stack software with
+              React, Node.js, Java, and Spring Boot - from product interfaces and
+              REST APIs to databases, authentication, and deployment.
             </motion.p>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -767,7 +802,7 @@ export default function Portfolio() {
                 </Button>
               </Magnetic>
               <Button variant="outline" asChild>
-                <a href="/Karthik_s_resume.pdf" download="Karthikeya-Chukka-Resume.pdf">
+                <a href="/Karthikeya%27s_Resume.pdf" download="Karthikeya-Chukka-Resume.pdf">
                   Resume <Download className="size-4" />
                 </a>
               </Button>
@@ -821,11 +856,10 @@ export default function Portfolio() {
           <span className="text-zinc-400">Tools I build with</span>
           {[
             "React",
-            "Next.js",
             "Spring Boot",
             "Node.js",
             "MongoDB",
-            "Docker",
+            "MySQL",
           ].map((x) => (
             <span key={x}>{x}</span>
           ))}
@@ -838,7 +872,7 @@ export default function Portfolio() {
       >
         <SectionTitle
           eyebrow="About"
-          title="Engineer by craft. Builder by instinct."
+          title="Full-stack student developer."
         />
         <div className="grid gap-12 lg:grid-cols-[.9fr_1.1fr]">
           <Reveal>
@@ -861,15 +895,14 @@ export default function Portfolio() {
             <p className="text-xl leading-9 text-zinc-300">
               I&apos;m a final-year Computer Science Engineering student at{" "}
               <span className="text-white">Malla Reddy University</span>,
-              passionate about full-stack development and the systems that make
-              digital products scale.
+              building real-world software across frontend, backend, databases,
+              and deployment.
             </p>
             <p className="mt-6 leading-7 text-zinc-500">
-              My work spans expressive React and Next.js interfaces, reliable
-              Node.js services, and Java backends with Spring Boot. At Verdits,
-              I contribute to a legal-tech startup—shipping authentication,
-              discovery, profiles, location search, and integrated product
-              workflows with a team.
+              I work with React, Node.js, Express, Java, and Spring Boot, and
+              have contributed to a student startup product. I enjoy taking a
+              feature across its UI, REST API, data model, authentication, and
+              deployment details.
             </p>
             <div className="mt-10 grid grid-cols-3 gap-3">
               {[
@@ -918,12 +951,12 @@ export default function Portfolio() {
             title="The stack behind the work."
             copy="A practical toolkit for moving from a blank canvas to a secure, scalable product."
           />
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-6">
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {skills.map((s, i) => (
               <Reveal
                 key={s.title}
                 delay={i * 0.06}
-                className={cn(i < 2 ? "lg:col-span-3" : "lg:col-span-2")}
+                className="h-full"
               >
                 <motion.div
                   whileHover={{ y: -7 }}
@@ -1051,6 +1084,7 @@ export default function Portfolio() {
                 <button
                   key={f}
                   onClick={() => setFilter(f)}
+                  aria-pressed={filter === f}
                   className={cn(
                     "rounded-full border border-white/10 px-4 py-2 text-xs text-zinc-500 transition",
                     filter === f &&
@@ -1074,8 +1108,15 @@ export default function Portfolio() {
           <div className="grid gap-5 lg:grid-cols-2">
             {filtered.map((p, i) =>
               "description" in p ? (
-                <Reveal key={p.title} delay={(i % 2) * 0.08}>
-                  <TiltCard className="glass group relative min-h-[460px] overflow-hidden rounded-[2rem] p-7 md:p-9">
+                <Fragment key={p.title}>
+                {p.featured && (i === 0 || !isFeaturedProject(filtered[i - 1])) && (
+                  <div className="col-span-full pt-2 text-xs font-semibold uppercase tracking-[.2em] text-violet-300">Featured | Resume projects</div>
+                )}
+                {!p.featured && (i === 0 || isFeaturedProject(filtered[i - 1])) && (
+                  <div className="col-span-full pt-6 text-xs font-semibold uppercase tracking-[.2em] text-zinc-500">Other work</div>
+                )}
+                <Reveal delay={(i % 2) * 0.08} className="h-full">
+                  <TiltCard className={cn("glass group relative min-h-[460px] overflow-hidden rounded-[2rem] p-7 md:p-9", p.featured && "ring-1 ring-violet-400/20")}>
                     <div
                       className={cn(
                         "absolute inset-0 bg-gradient-to-br opacity-70",
@@ -1125,7 +1166,7 @@ export default function Portfolio() {
                           <span className="ml-auto text-xs text-zinc-600">
                             Private repository
                           </span>
-                        ) : (
+                        ) : p.repo ? (
                           <a
                             href={p.repo}
                             target="_blank"
@@ -1135,11 +1176,14 @@ export default function Portfolio() {
                           >
                             <ArrowUpRight className="size-4" />
                           </a>
+                        ) : (
+                          <span className="ml-auto text-xs text-zinc-600">Repository link unavailable</span>
                         )}
                       </div>
                     </div>
                   </TiltCard>
                 </Reveal>
+                </Fragment>
               ) : (
                 <Reveal key={p.title}>
                   <motion.a
@@ -1229,7 +1273,7 @@ export default function Portfolio() {
                 </div>
               ))}
             </div>
-            <div className="mt-8 overflow-hidden rounded-2xl border border-white/[.07] bg-black/20 p-5">
+            <div className="mt-8 overflow-x-auto rounded-2xl border border-white/[.07] bg-black/20 p-5">
               <div className="mb-5 flex items-center justify-between text-xs text-zinc-600">
                 <span>Contribution activity</span>
                 <span>Live profile data</span>
@@ -1237,7 +1281,7 @@ export default function Portfolio() {
               <img
                 src="https://ghchart.rshah.org/8b5cf6/karthik7898"
                 alt="Karthikeya's GitHub contribution graph"
-                className="min-w-[720px] opacity-80 grayscale-[.15]"
+                className="block min-w-[720px] max-w-none opacity-80 grayscale-[.15]"
               />
             </div>
             <div className="mt-4 grid gap-4 lg:grid-cols-2">
@@ -1410,6 +1454,8 @@ export default function Portfolio() {
                   className="mt-2 w-full resize-none rounded-xl border border-white/10 bg-black/20 p-4 text-sm text-white outline-none transition focus:border-violet-400/50"
                 />
               </label>
+              {contactError && <p role="alert" className="mt-4 text-sm text-rose-300">{contactError}</p>}
+              {sent && <p role="status" className="mt-4 text-sm text-emerald-300">Message sent successfully.</p>}
               <Button
                 type="submit"
                 disabled={sending}
